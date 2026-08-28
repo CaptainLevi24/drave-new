@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+body {
+  background-color: #990002;
+  color: #f5efe8;
+}
+::selection {
+  background: #f5efe8;
+  color: #990002;
+}
+
+.paper-card {
+  background-color: #7e0000;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+@layer components {
+  .btn-solid {
+    background-color: #f5efe8;
+    color: #7a0002;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.75rem 1.5rem;
+    display: inline-block;
+  }
+  .btn-solid:hover {
+    background-color: #ffffff;
+  }
+  .btn-solid:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-outline {
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: #f5efe8;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.75rem 1.5rem;
+    display: inline-block;
+    background-color: transparent;
+  }
+  .btn-outline:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: #fff;
+  }
+}
+
+.btn-3d {
+  position: relative;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: linear-gradient(
+    145deg,
+    #fffdf9 0%,
+    #f5efe8 45%,
+    #d8cfc2 100%
+  );
+  color: #7a0002;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 -3px 0 rgba(0, 0, 0, 0.18) inset,
+    0 6px 0 #a8382f,
+    0 10px 14px rgba(0, 0, 0, 0.35);
+  transform: translateY(0);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  overflow: hidden;
+}
+.btn-3d::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.65) 45%,
+    transparent 60%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.5s ease;
+  pointer-events: none;
+}
+.btn-3d:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 -3px 0 rgba(0, 0, 0, 0.18) inset,
+    0 8px 0 #a8382f,
+    0 14px 20px rgba(0, 0, 0, 0.4);
+}
+.btn-3d:hover::before {
+  transform: translateX(120%);
+}
+.btn-3d:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 -3px 0 rgba(0, 0, 0, 0.18) inset,
+    0 2px 0 #a8382f,
+    0 4px 8px rgba(0, 0, 0, 0.35);
+}
+.btn-3d svg {
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
+  transition: transform 0.4s ease;
+}
+.btn-3d:hover svg {
+  transform: rotateY(180deg);
+}
+
+.zoom-wrap {
+  overflow: hidden;
+}
+.zoom-wrap img {
+  transition: transform 0.6s ease;
+}
+.zoom-wrap:hover img {
+  transform: scale(1.08);
+}
+
+.cart-drawer {
+  transition: transform 0.4s ease;
+}
+.cart-drawer.closed {
+  transform: translateX(100%);
+}
+
+.quickview {
+  transition: opacity 0.25s ease;
+}
+.checkout-modal {
+  transition: opacity 0.25s ease;
+}
+
+.sold-out {
+  opacity: 0.45;
+}
+.sold-out img {
+  filter: grayscale(1);
+}
+
+.pay-tab.active {
+  background-color: #f5efe8;
+  color: #7a0002;
+}
+.pay-tab {
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #f5efe8;
+  background-color: transparent;
+}
